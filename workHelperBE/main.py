@@ -1,10 +1,6 @@
 from fastapi import FastAPI
-from fastapi.responses import HTMLResponse
+from routers import root
 
 app = FastAPI()
 
-
-@app.get("/")
-def read_root():
-    html_content = "<h2>Hello METANIT.COM!</h2>"
-    return HTMLResponse(content=html_content)
+app.include_router(root.router)

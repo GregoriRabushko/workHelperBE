@@ -7,7 +7,9 @@ authors = [
     { name = "GregoriRabushko", email = "zak_zan@bk.ru" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "fastapi[standard]>=0.165.0",
+]
 
 [project.scripts]
 workhelperbe = "workhelperbe:main"

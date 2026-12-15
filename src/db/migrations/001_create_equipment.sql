@@ -1,0 +1,18 @@
+BEGIN;
+
+CREATE TABLE equipment (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+
+    inventory_number VARCHAR(50) NOT NULL UNIQUE,
+    name VARCHAR(255) NOT NULL,
+
+    manufacturer VARCHAR(100),
+    model VARCHAR(100),
+    serial_number VARCHAR(100),
+    manufacture_year INTEGER,
+
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+COMMIT;

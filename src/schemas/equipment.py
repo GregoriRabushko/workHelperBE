@@ -1,6 +1,7 @@
 from datetime import datetime
 
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, MISSING
+
 
 
 class EquipmentCreate(BaseModel):
@@ -42,7 +43,6 @@ class EquipmentCreate(BaseModel):
 
     is_active: bool = True
 
-
 class EquipmentResponse(EquipmentCreate):
     id: int
     created_at: datetime
@@ -53,11 +53,11 @@ class EquipmentUpdate(BaseModel):
         str_strip_whitespace=True
     )
 
-    inventory_number: str | None = Field(
+    inventory_number: str | MISSING = Field(
         default=None, min_length=1, max_length=50
     )
 
-    name: str | None = Field(
+    name: str | MISSING = Field(
         default=None, min_length=1, max_length=255
     )
 
@@ -77,4 +77,7 @@ class EquipmentUpdate(BaseModel):
         default=None, ge=1900, le=2100
     )
 
-    is_active: bool | None = None
+    is_active: bool | MISSING = MISSING
+
+class EquipmentDeleteResponse(BaseModel):
+    status: str = "success"

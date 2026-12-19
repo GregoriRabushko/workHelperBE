@@ -2,13 +2,13 @@ from fastapi import APIRouter, HTTPException, status
 
 from src.schemas.equipment import (
     EquipmentCreate,
-    EquipmentResponse
+    EquipmentResponse, EquipmentUpdate, EquipmentDeleteResponse
 )
 
 from src.repositories.equipment import (
     get_all_equipment,
     get_equipment_by_id,
-    create_equipment
+    create_equipment, update_equipment, delete_equipment
 )
 
 
@@ -51,3 +51,43 @@ def add_equipment(data: EquipmentCreate):
         )
 
     return equipment
+
+@router.patch(
+    "/{equipment_id}",
+    response_model=EquipmentResponse,
+    status_code=status.HTTP_200_OK
+)
+def patch_equipment(equipment_id: int, data: EquipmentUpdate):
+    update_data = data.model_dump(exclude_unset=True)
+
+    if not update_data:
+        raise HTTPException(
+            status_code=400,
+            detail="No fields to update"
+        )
+
+    equipment = update_equipment(equipment_id, update_data)
+
+    if equipment is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Equipment not found"
+        )
+
+    return equipment
+
+@router.delete(
+    "/{equipment_id}",
+    response_model=EquipmentDeleteResponse,
+    status_code=status.HTTP_200_OK
+)
+def remove_equipment(equipment_id: int):
+    equipment = delete_equipment(equipment_id)
+
+    if equipment is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Equipment not found"
+        )
+
+    return EquipmentDeleteResponse

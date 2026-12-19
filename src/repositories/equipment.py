@@ -72,3 +72,16 @@ def update_equipment(equipment_id: int, data: dict):
             cursor.execute(query, values)
 
             return cursor.fetchone()
+
+def delete_equipment(equipment_id: int):
+    query = sql.SQL("""
+        DELETE FROM equipment
+        WHERE id = %s
+        RETURNING *;
+    """)
+
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cursor:
+            cursor.execute(query, (equipment_id,))
+
+            return cursor.fetchone()
